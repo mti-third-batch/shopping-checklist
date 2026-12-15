@@ -506,8 +506,18 @@
 
           boxes.push(box);
           checkboxes.push(box);
+          try {
+            if (localStorage.getItem("shopping-checklist:" + box.id) === "1") {
+              box.checked = true;
+              li.classList.add("done");
+            }
+          } catch (e) {}
           box.addEventListener("change", function () {
             li.classList.toggle("done", box.checked);
+            try {
+              if (box.checked) localStorage.setItem("shopping-checklist:" + box.id, "1");
+              else localStorage.removeItem("shopping-checklist:" + box.id);
+            } catch (e) {}
             update();
           });
         });
@@ -572,6 +582,7 @@
         checkboxes.forEach(function (b) {
           b.checked = false;
           b.closest("li").classList.remove("done");
+          try { localStorage.removeItem("shopping-checklist:" + b.id); } catch (e) {}
         });
         resetBtn.classList.remove("confirm");
         resetLbl.textContent = "تصفير القائمة";
